@@ -2,12 +2,13 @@
 #include <cstdint>
 #include <string>
 enum class MessageType : uint8_t {
-    Ping = 1,
-    Pong = 2,
-    Message = 3,
-    Success = 4,
-    History = 5,
-    Error = 6
+    Ping,
+    Pong,
+    Message,
+    Success,
+    GetHistory,
+    HistoryResponse,
+    Error
 };
 struct Message {
     MessageType type;
