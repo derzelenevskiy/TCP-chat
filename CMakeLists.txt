@@ -15,6 +15,8 @@ add_executable(server server.cpp
         include/protocol.h
         src/protocol.cpp
         include/blockingQueue.h
+        include/history.h
+        src/history.cpp
 )
 add_executable(client client.cpp
         src/send_all.cpp
