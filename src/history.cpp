@@ -1,0 +1,83 @@
+#include "../include/history.h"
+
+#include <chrono>
+#include <format>
+#include <fstream>
+
+HistoryManager::HistoryManager(std::string file) {
+    this->historyFilePath = file;
+    std::ifstream historyFile(this->historyFilePath);
+    std::string line;
+
+    while (std::getline(historyFile, line)) {
+        this->history.push_back(line);
+    }
+}
+
+int HistoryManager::addMessage(std::string body, std::string author) {
+    std::lock_guard lock(mtx);
+
+    bool appropriate = false;
+    for (int i = 0; i < body.length(); ++i) {
+        if (body.at(i) != ' ' && body.at(i) != '\0') appropriate = true;
+        if (body.at(i) == '\n') body.replace(i, 1, " ");
+    }
+    if (!appropriate) {
+        return -1;
+    }
+
+    auto curTime = std::chrono::system_clock::now();
+    std::string timestamp = std::format("{:%T}", curTime);
+
+    std::string line = std::format("[{}] - {} - {}", timestamp, author, body);
+
+    this->history.push_back(line);
+    std::ofstream historyFile(this->historyFilePath, std::ios::out | std::ios::app);
+    if (!historyFile.is_open()) return -1;
+    historyFile << line << '\n';
+
+    return 0;
+}
+
+int HistoryManager::addMessage(std::string body) {
+    std::lock_guard lock(mtx);
+
+    bool appropriate = false;
+    for (int i = 0; i < body.length(); ++i) {
+        if (body.at(i) != ' ' && body.at(i) != '\0') appropriate = true;
+        if (body.at(i) == '\n') body.replace(i, 1, " ");
+    }
+    if (!appropriate) {
+        return -1;
+    }
+
+    auto curTime = std::chrono::system_clock::now();
+    std::string timestamp = std::format("{:%T}", curTime);
+
+    std::string line = std::format("[{}] - {}", timestamp, body);
+
+    this->history.push_back(line);
+    std::ofstream historyFile(this->historyFilePath, std::ios::out | std::ios::app);
+    if (!historyFile.is_open()) return -1;
+    historyFile << line << '\n';
+
+    return 0;
+}
+
+
+std::string HistoryManager::getHistory() {
+    std::lock_guard lock(mtx);
+
+    std::stringstream out;
+    for (auto message: this->history) {
+        out << message << '\n';
+    }
+
+    return out.str();
+}
+
+void HistoryManager::clearHistory() {
+    std::lock_guard lock(mtx);
+    this->history.clear();
+    std::ofstream historyFile(this->historyFilePath, std::ios::out | std::ios::trunc);
+}
