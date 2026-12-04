@@ -1,5 +1,4 @@
-#ifndef TCP_CHAT_PROTOCOL_H
-#define TCP_CHAT_PROTOCOL_H
+#pragma once
 #include <cstdint>
 #include <string>
 enum class MessageType : uint8_t {
@@ -17,4 +16,3 @@ struct Message {
 
 int send_message(int sock_fd, const Message& message);
 int recv_message(int sock_fd, Message& out_message);
-#endif //TCP_CHAT_PROTOCOL_H

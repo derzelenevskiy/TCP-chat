@@ -1,5 +1,4 @@
-#ifndef TCP_CHAT_BLOCKINGQUEUE_H
-#define TCP_CHAT_BLOCKINGQUEUE_H
+#pragma once
 #include <condition_variable>
 #include <utility>
 #include <mutex>
@@ -46,6 +45,3 @@ private:
     std::queue<Type> queue_;
     bool stopped_ = false;
 };
-
-
-#endif //TCP_CHAT_BLOCKINGQUEUE_H
