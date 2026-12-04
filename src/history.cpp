@@ -14,7 +14,7 @@ HistoryManager::HistoryManager(std::string file) {
     }
 }
 
-int HistoryManager::addMessage(std::string body, std::string author) {
+bool HistoryManager::addMessage(std::string body, std::string author) {
     std::lock_guard lock(mtx);
 
     bool appropriate = false;
@@ -23,7 +23,7 @@ int HistoryManager::addMessage(std::string body, std::string author) {
         if (body.at(i) == '\n') body.replace(i, 1, " ");
     }
     if (!appropriate) {
-        return -1;
+        return false;
     }
 
     auto curTime = std::chrono::system_clock::now();
@@ -31,12 +31,11 @@ int HistoryManager::addMessage(std::string body, std::string author) {
 
     std::string line = std::format("[{}] - {} - {}", timestamp, author, body);
 
-    this->history.push_back(line);
     std::ofstream historyFile(this->historyFilePath, std::ios::out | std::ios::app);
-    if (!historyFile.is_open()) return -1;
+    if (!historyFile.is_open()) return false;
     historyFile << line << '\n';
-
-    return 0;
+    this->history.push_back(line);
+    return true;
 }
 
 int HistoryManager::addMessage(std::string body) {
@@ -48,7 +47,7 @@ int HistoryManager::addMessage(std::string body) {
         if (body.at(i) == '\n') body.replace(i, 1, " ");
     }
     if (!appropriate) {
-        return -1;
+        return false;
     }
 
     auto curTime = std::chrono::system_clock::now();
@@ -56,12 +55,11 @@ int HistoryManager::addMessage(std::string body) {
 
     std::string line = std::format("[{}] - {}", timestamp, body);
 
-    this->history.push_back(line);
     std::ofstream historyFile(this->historyFilePath, std::ios::out | std::ios::app);
-    if (!historyFile.is_open()) return -1;
+    if (!historyFile.is_open()) return false;
     historyFile << line << '\n';
-
-    return 0;
+    this->history.push_back(line);
+    return true;
 }
 
 

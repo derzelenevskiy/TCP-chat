@@ -11,9 +11,9 @@ class HistoryManager
 public:
     HistoryManager(std::string file);
 
-    int addMessage(std::string body, std::string author);
+    bool addMessage(std::string body, std::string author);
 
-    int addMessage(std::string body);
+    bool addMessage(std::string body);
 
     std::string getHistory();
 
