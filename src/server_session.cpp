@@ -2,7 +2,8 @@
 
 #include <iostream>
 #include <unistd.h>
-#include <sys/poll.h>
+#include <poll.h>
+#include <cerrno>
 
 
 ServerSession::ServerSession(int socket, HistoryManager &historyManager, std::atomic<bool>& running):
@@ -12,20 +13,27 @@ ServerSession::ServerSession(int socket, HistoryManager &historyManager, std::at
     inboundMsg(),
     outboundMsg() {}
 
+ServerSession::~ServerSession() {
+    close(this->socketFd);
+    this->socketFd = -1;
+}
+
+
 bool ServerSession::waitForRequest() {
     pollfd pfd{};
     pfd.fd = this->socketFd;
     pfd.events = POLLIN;
 
-    int res;
-    do res = poll(&pfd, 1, 500);
-    while (res == 0 && errno == EINTR);
+    while (this->runningFlag) {
+        int res = poll(&pfd, 1, 500);
 
-    if (res <= 0 || (pfd.revents & (POLLERR | POLLNVAL))) return false;
+        if (res == -1 && errno != EINTR) return false;
+        if (pfd.revents & (POLLERR | POLLNVAL)) return false;
 
-    return (pfd.revents & (POLLIN | POLLHUP)) != 0;
+        if (pfd.revents & (POLLIN | POLLHUP)) return true;
+    }
+    return false;
 }
-
 
 void ServerSession::run() {
     while (this->state != ServerState::Stopped) {
@@ -91,6 +99,7 @@ void ServerSession::run() {
 
             case ServerState::Error: {
                 close(this->socketFd);
+                this->socketFd = -1;
                 this->state = ServerState::Stopped;
             }
 

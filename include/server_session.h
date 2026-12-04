@@ -24,6 +24,7 @@ class ServerSession {
     bool waitForRequest();
 public:
     ServerSession(int socket, HistoryManager& historyManager, std::atomic<bool>& running);
+    ~ServerSession();
 
     void run();
 };

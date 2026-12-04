@@ -3,6 +3,7 @@
 #include <chrono>
 #include <format>
 #include <fstream>
+#include <sstream>
 
 HistoryManager::HistoryManager(std::string file) {
     this->historyFilePath = file;
@@ -19,8 +20,8 @@ bool HistoryManager::addMessage(std::string body, std::string author) {
 
     bool appropriate = false;
     for (int i = 0; i < body.length(); ++i) {
-        if (body.at(i) != ' ' && body.at(i) != '\0') appropriate = true;
         if (body.at(i) == '\n') body.replace(i, 1, " ");
+        if (body.at(i) != ' ' && body.at(i) != '\0') appropriate = true;
     }
     if (!appropriate) {
         return false;
@@ -38,7 +39,7 @@ bool HistoryManager::addMessage(std::string body, std::string author) {
     return true;
 }
 
-int HistoryManager::addMessage(std::string body) {
+bool HistoryManager::addMessage(std::string body) {
     std::lock_guard lock(mtx);
 
     bool appropriate = false;
