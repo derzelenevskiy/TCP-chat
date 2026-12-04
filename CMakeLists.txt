@@ -12,9 +12,13 @@ add_executable(server server.cpp
         include/recv_all.h
         src/send_frame.cpp
         include/send_frame.h
+        src/recv_frame.cpp
+        include/recv_frame.h
         include/protocol.h
         src/protocol.cpp
         include/blockingQueue.h
+        src/client_session.cpp
+        include/client_session.h
 )
 add_executable(client client.cpp
         src/send_all.cpp
@@ -28,6 +32,8 @@ add_executable(client client.cpp
         include/protocol.h
         src/protocol.cpp
         include/blockingQueue.h
+        src/client_session.cpp
+        include/client_session.h
 )
 
 target_include_directories(server PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
