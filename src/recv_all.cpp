@@ -1,16 +1,17 @@
 #include "../include/recv_all.h"
 #include <cerrno>
 
-int recv_all(const int sock_fd, char *buf, const size_t len) {
+int recv_all(int sock_fd, void *buf, size_t len) {
+    auto ptr = static_cast<char*>(buf);
     size_t totalRecv = 0;
     while (totalRecv < len) {
-        const ssize_t recv = ::recv(sock_fd, buf + totalRecv, len - totalRecv, 0);;
-        if (recv == -1) {
+        ssize_t received = recv(sock_fd, ptr + totalRecv, len - totalRecv, 0);
+        if (received == -1) {
             if (errno == EINTR) continue;
             return -1;
         }
-        if (recv == 0) return -1;
-        totalRecv += static_cast<size_t>(recv);
+        if (received == 0) return -1;
+        totalRecv += received;
     }
     return 0;
 }
