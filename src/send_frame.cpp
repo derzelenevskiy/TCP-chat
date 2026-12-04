@@ -6,7 +6,7 @@
 
 #include "../include/send_all.h"
 
-static int send_frame(const int sock_fd, const char* buf) {
+int send_frame(const int sock_fd, const char* buf) {
     const uint32_t len = strlen(buf);
     const uint32_t net_len_naya = htonl(len);
     if (const int send = send_all(sock_fd, &net_len_naya, sizeof(uint32_t)); send == -1) {

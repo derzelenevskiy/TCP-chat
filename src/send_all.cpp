@@ -1,7 +1,7 @@
 #include "../include/send_all.h"
 #include <cerrno>
 
-static int send_all(const int sock_fd, const void *buf, const size_t len) {
+int send_all(const int sock_fd, const void *buf, const size_t len) {
     const auto ptr = static_cast<const char*>(buf);
     size_t totalSent = 0;
     while (totalSent < len) {

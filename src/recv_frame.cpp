@@ -2,7 +2,7 @@
 #include <netinet/in.h>
 #include "../include/recv_all.h"
 
-static int recv_frame(const int sock_fd, char* buf, const size_t buf_size) {
+int recv_frame(const int sock_fd, char* buf, const size_t buf_size) {
     uint32_t net_len = 0;
     if (const int recv = recv_all(sock_fd, reinterpret_cast<char*>(&net_len), sizeof(uint32_t)); recv == -1) {
         return -1;
