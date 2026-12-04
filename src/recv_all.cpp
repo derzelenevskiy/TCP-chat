@@ -9,7 +9,7 @@ int recv_all(const int sock_fd, char *buf, const size_t len) {
             if (errno == EINTR) continue;
             return -1;
         }
-        if (recv == 0) return 1;
+        if (recv == 0) return -1;
         totalRecv += static_cast<size_t>(recv);
     }
     return 0;

@@ -15,5 +15,5 @@ int recv_frame(const int sock_fd, char* buf, const size_t buf_size) {
         return -1;
     }
     buf[host_len] = '\0';
-    return 0;
+    return static_cast<int>(host_len);
 }
