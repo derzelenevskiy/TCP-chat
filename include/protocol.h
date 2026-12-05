@@ -10,6 +10,7 @@ enum class MessageType : uint8_t {
     HistoryResponse,
     Error,
     ClearHistory,
+    ClearHistoryResponse,
 };
 struct Message {
     MessageType type;

@@ -66,6 +66,7 @@ bool ClientSession::is_expected_response(const MessageType req, const MessageTyp
         case MessageType::Ping:        return resp == MessageType::Pong;
         case MessageType::Message: return resp == MessageType::Success;
         case MessageType::GetHistory:  return resp == MessageType::HistoryResponse;
+        case MessageType::ClearHistory: return resp == MessageType::ClearHistoryResponse;
         default:                       return false;
     }
 }
