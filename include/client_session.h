@@ -5,6 +5,7 @@
 #include "protocol.h"
 #include <functional>
 #include <string>
+#include <cstdint>
 
 enum class ClientState {
     CreateRequest,

@@ -1,43 +1,30 @@
-cmake_minimum_required(VERSION 3.28.3)
-project(TCP_chat)
+cmake_minimum_required(VERSION 3.16)
+project(tcp_chat LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
 find_package(Threads REQUIRED)
 
-add_executable(server server.cpp
-        src/send_all.cpp
-        include/send_all.h
-        src/recv_all.cpp
-        include/recv_all.h
-        src/send_frame.cpp
-        include/send_frame.h
-        src/recv_frame.cpp
-        include/recv_frame.h
-        include/protocol.h
+add_library(chat_common STATIC
         src/protocol.cpp
-        include/blockingQueue.h
-        src/client_session.cpp
-        include/client_session.h
-)
-add_executable(client client.cpp
-        src/send_all.cpp
-        include/send_all.h
         src/recv_all.cpp
-        include/recv_all.h
-        src/send_frame.cpp
-        include/send_frame.h
         src/recv_frame.cpp
-        include/recv_frame.h
-        include/protocol.h
-        src/protocol.cpp
-        include/blockingQueue.h
-        src/client_session.cpp
-        include/client_session.h
+        src/send_all.cpp
+        src/send_frame.cpp
 )
+target_include_directories(chat_common PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
-target_include_directories(server PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
-target_link_libraries(server PRIVATE Threads::Threads)
+add_executable(server
+        src/server.cpp
+        src/server_session.cpp
+        src/history.cpp
+)
+target_link_libraries(server PRIVATE chat_common Threads::Threads)
 
-target_include_directories(client PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
-target_link_libraries(client PRIVATE Threads::Threads)
+add_executable(client
+        src/client.cpp
+        src/client_session.cpp
+)
+target_link_libraries(client PRIVATE chat_common Threads::Threads)

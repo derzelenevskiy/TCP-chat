@@ -14,7 +14,9 @@ ServerSession::ServerSession(int socket, HistoryManager &historyManager, std::at
     outboundMsg() {}
 
 ServerSession::~ServerSession() {
-    close(this->socketFd);
+    if (this->socketFd != -1) {
+        close(this->socketFd);
+    }
     this->socketFd = -1;
 }
 
@@ -25,11 +27,16 @@ bool ServerSession::waitForRequest() {
     pfd.events = POLLIN;
 
     while (this->runningFlag) {
+        pfd.revents = 0;
         int res = poll(&pfd, 1, 500);
 
-        if (res == -1 && errno != EINTR) return false;
-        if (pfd.revents & (POLLERR | POLLNVAL)) return false;
+        if (res == -1) {
+            if (errno == EINTR) continue;
+            return false;
+        }
+        if (res == 0) continue;
 
+        if (pfd.revents & (POLLERR | POLLNVAL)) return false;
         if (pfd.revents & (POLLIN | POLLHUP)) return true;
     }
     return false;
@@ -47,7 +54,7 @@ void ServerSession::run() {
                     this->state = ServerState::Error;
                     break;
                 }
-                if (!recv_message(this->socketFd, this->inboundMsg)) {
+                if (recv_message(this->socketFd, this->inboundMsg) != 0) {
                     this->state = ServerState::Error;
                     break;
                 }
@@ -89,7 +96,7 @@ void ServerSession::run() {
             }
 
             case ServerState::SendingResponse: {
-                if (!send_message(this->socketFd, this->outboundMsg)) {
+                if (send_message(this->socketFd, this->outboundMsg) != 0) {
                     this->state = ServerState::Error;
                     break;
                 }
@@ -98,9 +105,12 @@ void ServerSession::run() {
             }
 
             case ServerState::Error: {
-                close(this->socketFd);
+                if (this->socketFd != -1) {
+                    close(this->socketFd);
+                }
                 this->socketFd = -1;
                 this->state = ServerState::Stopped;
+                break;
             }
 
             case ServerState::Stopped: break;
