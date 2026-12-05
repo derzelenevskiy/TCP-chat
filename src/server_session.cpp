@@ -86,7 +86,7 @@ void ServerSession::run() {
                         break;
                     }
                     case MessageType::ClearHistory: {
-                        this->outboundMsg.type = MessageType::ClearHistoryResponse;
+                        this->outboundMsg.type = MessageType::Success;
                         this->historyManager.clearHistory();
                         break;
                     }
