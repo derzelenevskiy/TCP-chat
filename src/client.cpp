@@ -48,7 +48,7 @@ int main() {
 
     std::thread session_thread(run_session, &session, &request_queue);
 
-    std::cout << "Команды: ping, /history, /exit или любой текст для чата\n";
+    std::cout << "Команды: ping, /history, /clear, /exit или любой текст для чата\n";
 
     std::string line;
     while (std::getline(std::cin, line)) {
@@ -65,6 +65,9 @@ int main() {
         }
         else if (line == "/history") {
             req.type = MessageType::GetHistory;
+        }
+        else if (line == "/clear") {
+            req.type = MessageType::ClearHistory;
         }
         else {
             req.type = MessageType::Message;

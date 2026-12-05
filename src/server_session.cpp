@@ -85,6 +85,11 @@ void ServerSession::run() {
                         this->outboundMsg.data = this->historyManager.getHistory();
                         break;
                     }
+                    case MessageType::ClearHistory: {
+                        this->outboundMsg.type = MessageType::ClearHistory;
+                        this->historyManager.clearHistory();
+                        break;
+                    }
                     default: {
                         this->outboundMsg.type = MessageType::Error;
                         this->outboundMsg.data = "Invalid request type";
