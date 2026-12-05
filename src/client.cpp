@@ -60,7 +60,7 @@ int main() {
         }
 
         Message req{};
-        if (line == "ping" || line == "/ping") {
+        if (line == "/ping") {
             req.type = MessageType::Ping;
         }
         else if (line == "/history") {
