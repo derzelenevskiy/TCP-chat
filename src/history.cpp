@@ -27,8 +27,10 @@ bool HistoryManager::addMessage(std::string body, std::string author) {
         return false;
     }
 
-    auto curTime = std::chrono::system_clock::now();
-    std::string timestamp = std::format("{:%T}", curTime);
+    auto curTime = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
+    char buffer[9];
+    std::strftime(buffer, sizeof(buffer), "%H:%M:%S", std::localtime(&curTime));
+    std::string timestamp(buffer);
 
     std::string line = std::format("[{}] - {} - {}", timestamp, author, body);
 
