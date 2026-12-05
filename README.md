@@ -11,7 +11,7 @@ Simple cross-process interaction demonstrator. Consists of server, client, conne
 - Chat history saved in ```chat-history.txt``` by server process
 
 
-- Server commands (```/ping```, ```/history```)
+- Server commands (```/ping```, ```/history```, ```/clear```)
 
 
 - Supports multiple client connections
