@@ -12,3 +12,6 @@ Simple cross-process interaction demonstrator. Consists of server, client, conne
 
 
 - Server commands (```/ping```, ```/history```)
+
+
+- Supports multiple client connections
